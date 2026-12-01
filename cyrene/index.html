@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrene | Eternal Elegance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-logo">Daughter of Aedes Elysiae</div>
+
+        <nav class="nav-links">
+            <a href="index1.html" class="active">Home</a>
+            <a href="index2.html">About</a>
+            <a href="index3.html">Memories</a>
+            <a href="index4.html">Abilities</a>
+            <a href="index5.html">Gallery</a>
+        </nav>
+
+        <div class="nav-decoration">✦</div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="hero-subtitle">✧ THE EVERLASTING BEAUTY ✧</p>
+
+                <h1>CYRENE</h1>
+
+                <p class="hero-description">
+                    A graceful presence woven into the threads of fate.
+                    A gentle light that shines through memories,
+                    dreams, and the passage of time.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="index2.html" class="btn-primary">Discover Cyrene</a>
+                    <a href="index3.html" class="btn-secondary">Explore Memories</a>
+                </div>
+
+                <div class="hero-divider"></div>
+
+                <p class="hero-quote">
+                    "A beautiful journey, preserved beyond time."
+                </p>
+            </div>
+
+            <div class="hero-image-container">
+                <div class="hero-image-glow"></div>
+
+                <div class="hero-image-frame">
+                    <img
+                 src="Character_Cyrene_Splash_Art.webp"
+                alt="Cyrene"
+                 class="hero-image"
+>
+                </div>
+
+                <div class="hero-image-decoration">✧</div>
+            </div>
+
+        </section>
+
+        <section class="intro-section">
+
+            <div class="intro-heading">
+                <span>✦</span>
+                <p>A MOMENT WITH CYRENE</p>
+                <span>✦</span>
+            </div>
+
+            <h2>Beauty Beyond the Stars</h2>
+
+            <p class="intro-description">
+                Beyond the fleeting moments of the universe lies a story
+                worth remembering. Explore Cyrene's world, her memories,
+                her abilities, and the beauty that makes her unforgettable.
+            </p>
+
+        </section>
+
+        <section class="feature-section">
+
+            <a href="index2.html" class="feature-card">
+                <div class="feature-icon">♡</div>
+                <h3>About Cyrene</h3>
+                <p>Discover her character, story, and presence.</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="index3.html" class="feature-card">
+                <div class="feature-icon">✧</div>
+                <h3>Memories</h3>
+                <p>Revisit the moments and scenes worth keeping.</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="index4.html" class="feature-card">
+                <div class="feature-icon">❀</div>
+                <h3>Abilities</h3>
+                <p>Explore her skills, powers, and combat abilities.</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="index5.html" class="feature-card">
+                <div class="feature-icon">☼</div>
+                <h3>Gallery</h3>
+                <p>A collection of beautiful Cyrene artwork.</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-decoration">✧ ───── ♡ ───── ✧</div>
+        <p>Made with admiration for Cyrene</p>
+        <span>CYRENE · ETERNAL ELEGANCE</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+    ☾
+</button>
+
+<script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("cyrene-theme");
+
+    if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    function updateThemeIcon() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀" : "☾";
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("cyrene-theme", newTheme);
+
+        updateThemeIcon();
+    });
+</script>

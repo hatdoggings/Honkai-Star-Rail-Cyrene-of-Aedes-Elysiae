@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrene | Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Daughter of Aedes Elysiae<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index2.html">About</a>
+            <a href="index3.html">Memories</a>
+            <a href="index4.html">Abilities</a>
+            <a href="index5.html" class="active">Gallery</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <span class="page-subtitle">A Collection of Memories</span>
+        <h1>Cyrene Gallery</h1>
+        <p>Explore Cyrene's artwork, illustrations, and beautiful moments.</p>
+    </header>
+
+    <main>
+
+        <section class="section gallery-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Artwork Collection</h2>
+                    <p>A collection of Cyrene's landscape illustrations.</p>
+                </div>
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="image2.png" alt="Cyrene Artwork 1">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 1</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="image3.png" alt="Cyrene Artwork 2">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 2</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="image4.jpg" alt="Cyrene Artwork 3">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 3</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="image5.jpg" alt="Cyrene Artwork 4">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 4</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="Honkai-Star-Rail-Cyrene.png" alt="Cyrene Artwork 5">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 5</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card">
+                        <div class="gallery-image-scroll">
+                            <img src="image6.jpg" alt="Cyrene Artwork 6">
+                        </div>
+                        <div class="gallery-card-content">
+                            <h3>Cyrene Artwork 6</h3>
+                            <p>Landscape Artwork</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>CYRENE. | Her Gallery</p>
+    </footer>
+
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        ☾
+    </button>
+
+    <!-- MAXIMIZED IMAGE VIEWER -->
+
+    <div class="gallery-lightbox" id="galleryLightbox">
+
+        <button class="gallery-close" id="galleryClose" aria-label="Exit maximized image">
+            &times;
+        </button>
+
+        <div class="gallery-lightbox-content">
+            <img id="galleryFullImage" src="" alt="Maximized Cyrene Artwork">
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ========================================
+           THEME SYNCHRONIZATION
+        ======================================== */
+
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("cyrene-theme", theme);
+
+            if (themeToggle) {
+                themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+            }
+        }
+
+        const savedTheme = localStorage.getItem("cyrene-theme") || "light";
+        applyTheme(savedTheme);
+
+        if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+                const currentTheme = document.documentElement.getAttribute("data-theme");
+
+                applyTheme(currentTheme === "dark" ? "light" : "dark");
+            });
+        }
+
+        window.addEventListener("storage", event => {
+            if (event.key === "cyrene-theme" && event.newValue) {
+                document.documentElement.setAttribute("data-theme", event.newValue);
+
+                if (themeToggle) {
+                    themeToggle.textContent = event.newValue === "dark" ? "☀" : "☾";
+                }
+            }
+        });
+
+
+        /* ========================================
+           MOBILE NAVIGATION
+        ======================================== */
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", () => {
+                navLinks.classList.toggle("active");
+            });
+        }
+
+
+        /* ========================================
+           MAXIMIZED GALLERY IMAGE
+        ======================================== */
+
+        const galleryLightbox = document.getElementById("galleryLightbox");
+        const galleryFullImage = document.getElementById("galleryFullImage");
+        const galleryClose = document.getElementById("galleryClose");
+
+        document.querySelectorAll(".gallery-image-scroll img").forEach(image => {
+
+            image.style.cursor = "zoom-in";
+
+            image.addEventListener("click", () => {
+                galleryFullImage.src = image.src;
+                galleryFullImage.alt = image.alt;
+
+                galleryLightbox.classList.add("active");
+                document.body.style.overflow = "hidden";
+            });
+
+        });
+
+        function exitMaximizedImage() {
+            galleryLightbox.classList.remove("active");
+            galleryFullImage.src = "";
+            document.body.style.overflow = "";
+        }
+
+        galleryClose.addEventListener("click", exitMaximizedImage);
+
+        galleryLightbox.addEventListener("click", event => {
+            if (event.target === galleryLightbox) {
+                exitMaximizedImage();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                exitMaximizedImage();
+            }
+        });
+
+    </script>
+
+</body>
+</html>

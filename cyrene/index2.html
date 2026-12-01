@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrene | About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Daughter of Aedes Elysiae<span>.</span></a>
+
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index2.html">About</a></li>
+            <li><a href="index3.html">Memories</a></li>
+            <li><a href="index4.html">Abilities</a></li>
+            <li><a href="index5.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <span class="eyebrow">Get to know her</span>
+            <h1>About Cyrene</h1>
+            <p>
+                Learn more about the character, her personality,
+                background, and identity.
+            </p>
+        </header>
+
+        <section class="section">
+            <div class="container profile-layout">
+
+                <div class="profile-image reveal">
+                    <img
+                        src="Cyrene_Gift_of_Odyssey_3.7.webp"
+                        alt="Cyrene character portrait">
+                </div>
+
+                <div class="profile-text reveal">
+
+                    <span class="eyebrow">Character Profile</span>
+
+                    <h2>Who Is Cyrene?</h2>
+
+                    <p>
+                        This page is dedicated to introducing Cyrene
+                        and presenting important information about
+                        her character.
+                    </p>
+
+                    <p>
+                        Her official profile, background, and
+                        character details can be placed here.
+                        Replace this placeholder text with verified
+                        information from the game.
+                    </p>
+
+                    <div class="info-list">
+
+                        <div class="info-item">
+                            <strong>Name:</strong> Cyrene (also known as Aedes Elysiae or Demiurge)
+                        </div>
+
+                        <div class="info-item">
+                            <strong>Game:</strong> Honkai: Star Rail
+                        </div>
+
+                        <div class="info-item">
+                            <strong>Profile:</strong> Character information
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Character details</span>
+                    <h2>Her World</h2>
+                    <p>
+                        More information about Cyrene can be
+                        organized into these sections.
+                    </p>
+                </div>
+
+                <div class="card-grid">
+
+                   <article class="card reveal">
+    <div class="image-placeholder personality-artwork">
+        <img
+            src="Character_Cyrene_Eidolon_4.webp"
+            alt="Cyrene - This Love, Forever">
+    </div>
+
+    <div class="card-content">
+        <h3>Personality</h3>
+        <p>
+           Cyrene is gentle, playful, and deeply empathetic, masking immense exhaustion and sorrow beneath a warm, poetic demeanor. As Mem and in her younger form, she is lively, affectionate, and whimsical, treating memories like cherished stories; in her adult Demiurge form, she is graceful and composed, carrying the heavy burden of millions of cycles in Amphoreus with quiet resilience and devotion to helping others shape their fates.
+        </p>
+    </div>
+</article>
+
+                   <article class="card reveal">
+    <div class="image-placeholder background-artwork">
+        <img
+            src="image.png"
+            alt="Cyrene background artwork">
+    </div>
+
+    <div class="card-content">
+        <h3>Background</h3>
+        <p>
+            Cyrene (Demiurge) is the Thirteenth Titan of the simulated world Amphoreus, raised alongside Phainon. She sacrificed herself across 33 million time loops to stop the Lord Ravager Irontomb from awakening, eventually manifesting as Mem to help the Trailblazer save their world before sealing the time loop.
+        </p>
+    </div>
+</article>
+
+   <article class="card reveal">
+    <div class="image-placeholder story-artwork">
+        <img
+            src="lightcone.webp"
+            alt="Cyrene story artwork">
+    </div>
+
+    <div class="card-content">
+        <h3>Story</h3>
+        <p>
+            Cyrene’s story follows her tragic sacrifice across over 33 million time loops to stop the Lord Ravager Irontomb from awakening in the simulated world of Amphoreus. Each cycle, she erased Time and fed Amphoreus's memories into the dormant Demiurge until it awakened as Mem, helping the Trailblazer defeat Irontomb before Cyrene traveled backward in time to seal the causal loop and keep Amphoreus safe.
+        </p>
+    </div>
+</article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">CYRENE.</div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index2.html">About</a>
+            <a href="index3.html">Memories</a>
+            <a href="index4.html">Abilities</a>
+            <a href="index5.html">Gallery</a>
+        </div>
+
+        <p>Unofficial Cyrene fan website.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+    ☾
+</button>
+
+<script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("cyrene-theme");
+
+    if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    function updateThemeIcon() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀" : "☾";
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("cyrene-theme", newTheme);
+
+        updateThemeIcon();
+    });
+</script>

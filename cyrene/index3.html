@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrene | Memories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Daughter of Aedes Elysiae<span>.</span></a>
+
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index2.html">About</a></li>
+            <li><a href="index3.html">Memories</a></li>
+            <li><a href="index4.html">Abilities</a></li>
+            <li><a href="index5.html">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <header class="page-header">
+            <span class="eyebrow">A journey worth remembering</span>
+            <h1>Cyrene's Memories</h1>
+            <p>
+                A collection of meaningful moments,
+                important events, and memories from Cyrene's journey.
+            </p>
+        </header>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Her journey</span>
+                    <h2>Moments to Remember</h2>
+                    <p>
+                        Every moment carries a story.
+                        Explore the memories that make Cyrene's journey meaningful.
+                    </p>
+                </div>
+
+                <div class="memory-table-wrapper reveal">
+
+    <table class="memory-table">
+
+        <thead>
+            <tr>
+                <th>Chapter</th>
+                <th>Quest / Event</th>
+                <th>Story Explanation</th>
+                <th>Significance to Cyrene</th>
+            </tr>
+        </thead>
+
+       
+<tbody>
+
+    <tr>
+        <td>
+            <span class="memory-label">Version 3.0</span>
+            <h3>The Beginning</h3>
+        </td>
+        <td>
+            <strong>Heroic Saga of Flame-Chase</strong>
+        </td>
+        <td>
+            The Trailblazer first encounters Cyrene in the form
+            of Mem, a pink-furred memosprite born from the Seed
+            of Memory after Fuli's gaze awakens the Path of
+            Remembrance. Mem guides the crew through the ruins
+            of Amphoreus and uses time-memory magic to reveal
+            visions of the past.
+        </td>
+        <td>
+            This marks Cyrene's first appearance as Mem and
+            introduces her connection to the Path of
+            Remembrance and the memories of Amphoreus.
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <span class="memory-label">Version 3.4</span>
+            <h3>Precious Encounters</h3>
+        </td>
+        <td>
+            <strong>For the Sun is Set to Die</strong>
+        </td>
+        <td>
+            During the climax of the Eternal Recurrence
+            revelations, Mem sheds her creature form and
+            reveals her true identity as Cyrene, the childhood
+            friend from Aedes Elysiae who originally sacrificed
+            herself to loop time with Phainon and stop Irontomb.
+        </td>
+        <td>
+            This revelation uncovers Cyrene's true identity,
+            her connection to Phainon, and the sacrifice
+            behind the Eternal Recurrence.
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <span class="memory-label">Version 3.5</span>
+            <h3>Unforgettable Moments</h3>
+        </td>
+        <td>
+            <strong>Before Their Deaths</strong>
+        </td>
+        <td>
+            Now in her young humanoid form, Cyrene works
+            alongside the Trailblazer and the Chrysos Heirs.
+            She uses her Remembrance abilities and the book
+            As I've Written to anchor Amphoreus's fading
+            memories against the Black Tide.
+        </td>
+        <td>
+            Cyrene takes a more direct role in protecting
+            Amphoreus and preserving its memories alongside
+            the Chrysos Heirs.
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <span class="memory-label">Version 3.6</span>
+            <h3>A Lasting Memory</h3>
+        </td>
+        <td>
+            <strong>Back to Earth in Evernight</strong>
+        </td>
+        <td>
+            As the truth of the Demiurge, Amphoreus's core
+            consciousness, unfolds, Cyrene begins maturing
+            into her adult Flower of Memory form by absorbing
+            thirty-three million cycles of stored Flame-Chase
+            history.
+        </td>
+        <td>
+            This marks a major stage in Cyrene's transformation
+            and reveals the enormous history and memories
+            connected to her existence.
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <span class="memory-label">Version 3.7</span>
+            <h3>The Final Journey</h3>
+        </td>
+        <td>
+            <strong>As Tomorrow Became Yesterday</strong>
+        </td>
+        <td>
+            Fully awakened in her adult form, Cyrene fights
+            beside the Trailblazer to defeat Irontomb.
+            She then travels back to the beginning of
+            Amphoreus's timeline to close the causal loop
+            and seal the threat forever.
+        </td>
+        <td>
+            This concludes Cyrene's journey through the
+            Flame-Chase and brings the timeline's causal
+            loop to its resolution.
+        </td>
+    </tr>
+
+</tbody>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+    ☾
+</button>
+
+<script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("cyrene-theme");
+
+    if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    function updateThemeIcon() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀" : "☾";
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("cyrene-theme", newTheme);
+
+        updateThemeIcon();
+    });
+</script>
